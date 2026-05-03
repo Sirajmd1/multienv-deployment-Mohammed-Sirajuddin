@@ -1,0 +1,25 @@
+services:
+  backend-dev:
+    build: ./backend/dev
+    container_name: backend-dev
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./backend/dev/.env
+
+  backend-prod:
+    build: ./backend/prod
+    container_name: backend-prod
+    ports:
+      - "3002:3002"
+    env_file:
+      - ./backend/prod/.env
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend-dev
+      - backend-prod
